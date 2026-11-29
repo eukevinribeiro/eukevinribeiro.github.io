@@ -1,8 +1,10 @@
 # v6
 
-Recriação do modelo "IT Governance & AI Architecture" (feito com o Google) na estética do kevinribeiro.pages.dev
-(Geist, fundo claro com grade, âmbar #FFB020, azul #1F4FE0, cantos retos, modo escuro).
+Recriação do modelo "IT Governance & AI Architecture" (feito com o Google) seguindo o Brand Book V3 "Planta".
 
-- Foco em governança de serviços de TI: SLM, ITIL 4, ServiceNow, contratos e IA aplicada à operação.
-- Conteúdo factual a partir do currículo de 2026; resultados com selo Fato ou Relato.
-- PT/EN, busca ⌘K, filtro de projetos e case study em modal. Tudo em um único HTML, sem build.
+- Navy como chão, azul para estrutura e IA, âmbar só para evidência. Archivo, Newsreader itálico e Geist Mono. Cantos retos, grade de 40 px.
+- Conteúdo a partir do currículo de 2026. Selos Fato (registro formal) e Evidência (medido na rotina).
+- Vinheta do K na abertura, revelação ao rolar, diagramas animados nos cartões e dentro dos estudos de caso, contadores, grade que acende com o mouse.
+- Transições entre estados com View Transitions (cartão vira estudo de caso, filtros, tema e idioma).
+- Kapi no topo e no contato, onde monta a mensagem de WhatsApp. PT/EN, busca com Ctrl K, modo claro e escuro.
+- Respeita "reduzir movimento". Um único HTML, sem build.
