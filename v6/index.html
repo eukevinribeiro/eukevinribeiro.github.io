@@ -22,7 +22,7 @@
 {"@context":"https://schema.org","@type":"Person","name":"Kevin Ribeiro","alternateName":"John Kevin Lopes Ribeiro","jobTitle":"Analista de Governança de TI","worksFor":{"@type":"Organization","name":"NTT DATA Brasil"},"address":{"@type":"PostalAddress","addressLocality":"Fortaleza","addressRegion":"CE","addressCountry":"BR"},"url":"https://kevinribeiro.pages.dev/","sameAs":["https://www.linkedin.com/in/johnkevinribeiro"],"knowsAbout":["ITIL 4","Service Level Management","ServiceNow","Governança de contratos","Governança de IA","Agentes de IA","KPIs"],"hasCredential":[{"@type":"EducationalOccupationalCredential","name":"ITIL 4 Foundation","recognizedBy":{"@type":"Organization","name":"PeopleCert"}}]}
 </script>
 <script>
-try{var t=localStorage.getItem('kr-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}
+try{var t=localStorage.getItem('kr-theme-v2');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}
 document.documentElement.classList.add('js');
 </script>
 <style>
@@ -37,11 +37,12 @@ document.documentElement.classList.add('js');
   --ease:cubic-bezier(.2,.8,.2,1);--t-micro:120ms;--t:240ms;--t-slide:400ms;
   color-scheme:dark;
 }
-:root[data-theme="light"]{
+:root[data-theme="light"],:root:not([data-theme]) [data-band="papel"]{
   --bg:var(--papel);--surface:#FFFFFF;--surface-2:var(--nevoa);--fg:var(--grafite);--fg2:#3A4150;--muted:var(--nota);--line:#DADDE3;--line-2:#C5CCD8;
-  --ia:var(--azul);--ev-text:#7A4E00;--grid:rgba(11,23,48,.06);--grid-hi:rgba(31,79,224,.22);--nav:rgba(244,244,240,.84);--scrim:rgba(11,23,48,.45);--shadow:0 24px 64px -36px rgba(11,23,48,.45);
+  --ia:var(--azul);--ev-text:#7A4E00;--fato-bg:var(--navy);--fato-fg:#fff;--grid:rgba(11,23,48,.06);--grid-hi:rgba(31,79,224,.22);--nav:rgba(244,244,240,.84);--scrim:rgba(11,23,48,.45);--shadow:0 24px 64px -36px rgba(11,23,48,.45);
   color-scheme:light;
 }
+section,footer{background-color:var(--bg);color:var(--fg);transition:background-color var(--t) var(--ease),color var(--t) var(--ease)}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:88px;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--d);font-stretch:100%;font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden;transition:background-color var(--t) var(--ease),color var(--t) var(--ease)}
@@ -82,8 +83,8 @@ button,input{font:inherit;color:inherit}
 
 /* selos de evidência */
 .seal{display:inline-flex;align-items:center;gap:6px;font-family:var(--m);font-size:10px;line-height:14px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;padding:3px 7px;white-space:nowrap;vertical-align:middle}
-.seal.fato{background:var(--ambar);color:var(--navy)}
-.seal.evid{border:1px solid var(--ambar);color:var(--ev-text)}
+.seal.fato{background:var(--fato-bg,var(--ambar));color:var(--fato-fg,var(--navy))}
+.seal.evid{border:1px solid var(--ia);color:var(--ia)}
 .seal.ok{background:var(--azul);color:#fff}
 .seal.att{border:1px solid var(--cota);color:var(--fg2)}
 .seal.dev{background:var(--desvio);color:#fff}
@@ -137,10 +138,34 @@ section{position:relative}
 .js [data-rv]{opacity:0;transform:translateY(12px);transition:opacity var(--t-slide) var(--ease),transform var(--t-slide) var(--ease),border-color var(--t) var(--ease);transition-delay:calc(var(--i,0) * 70ms)}
 .js [data-rv].in{opacity:1;transform:none}
 
+/* títulos de seção: a linha da tag se desenha e o título sobe por trás de uma máscara */
+.sec-head .tag{position:relative;border-bottom-color:transparent!important}
+.sec-head .tag::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--line);transform:scaleX(0);transform-origin:left;transition:transform 900ms var(--ease) 120ms}
+.sec-head .tag.in::after{transform:none}
+.js .d2[data-rv]{clip-path:inset(0 0 100% 0);transform:translateY(28px);transition:clip-path 700ms var(--ease),transform 700ms var(--ease),opacity 400ms var(--ease);transition-delay:calc(var(--i,0) * 70ms)}
+.js .d2[data-rv].in{clip-path:inset(-10% -2% -20% -2%);transform:none}
+/* listas que entram em cascata */
+.js .stack .card li,.js .pillar .chip,.js .opts .opt,.js .stamp>div{opacity:0;transform:translateY(8px);transition:opacity var(--t-slide) var(--ease),transform var(--t-slide) var(--ease),border-color var(--t) var(--ease),background-color var(--t) var(--ease)}
+.js .stack .card.in li,.js .pillar.in .chip,.js .opts.in .opt,.js .plate.in .stamp>div{opacity:1;transform:none}
+.stack .card li:nth-child(1),.pillar .chip:nth-child(1),.opts .opt:nth-of-type(1),.stamp>div:nth-child(1){transition-delay:120ms}
+.stack .card li:nth-child(2),.pillar .chip:nth-child(2),.opts .opt:nth-of-type(2),.stamp>div:nth-child(2){transition-delay:180ms}
+.stack .card li:nth-child(3),.pillar .chip:nth-child(3),.opts .opt:nth-of-type(3),.stamp>div:nth-child(3){transition-delay:240ms}
+.stack .card li:nth-child(4),.pillar .chip:nth-child(4),.opts .opt:nth-of-type(4),.stamp>div:nth-child(4){transition-delay:300ms}
+.stack .card li:nth-child(5),.pillar .chip:nth-child(5),.opts .opt:nth-of-type(5),.stamp>div:nth-child(5){transition-delay:360ms}
+.stack .card li:nth-child(6),.pillar .chip:nth-child(6),.opts .opt:nth-of-type(6),.stamp>div:nth-child(6){transition-delay:420ms}
+.stack .card li:nth-child(7),.opts .opt:nth-of-type(7){transition-delay:480ms}
+/* troca de idioma: o texto sai e entra */
+.lx-out [data-en]:not(.lang button),.lx-out .proj,.lx-out [data-en-svg],.lx-out .kpre,.lx-out .klog,.lx-out .count,.lx-out .filters{opacity:0!important;filter:blur(4px);transform:translateY(6px);transition:opacity 200ms var(--ease),filter 200ms var(--ease),transform 200ms var(--ease)!important}
+.lxi{animation:lxin 420ms var(--ease) both;animation-delay:var(--lx,0ms)}
+@keyframes lxin{from{opacity:0;filter:blur(4px);transform:translateY(-6px)}to{opacity:1;filter:none;transform:none}}
+.lang button{position:relative}
+
 /* cartão com luz que segue o mouse */
 .card{position:relative;background:var(--surface);border:1px solid var(--line);display:flex;flex-direction:column;min-width:0;isolation:isolate}
 .card::before{content:"";position:absolute;inset:-1px;z-index:-1;pointer-events:none;opacity:0;transition:opacity var(--t) var(--ease);background:radial-gradient(420px circle at var(--cx,50%) var(--cy,50%),var(--grid-hi),transparent 60%)}
 @media (hover:hover){.card.lift.in:hover{border-color:var(--line-2);transform:translateY(-3px);transition-delay:0ms}.card:hover::before{opacity:1}}
+/* no toque, o cartão no centro da tela ganha o mesmo destaque do hover */
+@media (hover:none){.card.focus{border-color:var(--ia)}.card.focus::before{opacity:1}.card.lift.in.focus{transform:translateY(-3px)}}
 
 /* animações de diagrama (SVG) */
 .anim .a-bar{transform:scaleX(0);transform-box:fill-box;transform-origin:left center;transition:transform 600ms var(--ease);transition-delay:var(--d,0ms)}
@@ -544,7 +569,7 @@ setTimeout(function(){i.classList.add('out');setTimeout(function(){i.remove();},
     <div class="hero-grid">
       <div>
         <span class="tag" data-rv data-en="Fortaleza, Brazil · IT service governance and AI">Fortaleza, CE · Governança de serviços de TI e IA</span>
-        <h1 class="d1" data-rv style="--i:1" data-en="IT service governance and AI, <span class=&quot;hl&quot;>backed by evidence.</span>">Governança de serviços de TI e IA, <span class="hl">com evidência.</span></h1>
+        <h1 class="d1" data-rv style="--i:1" data-en="IT Service Governance and AI, <span class=&quot;hl&quot;>backed by evidence.</span>">Governança de Serviços de TI e IA, <span class="hl">com evidência.</span></h1>
         <p class="thesis" data-rv style="--i:2" data-en="If it has no rule, owner and metric, it isn't ready.">Se não tem regra, dono e métrica, não está pronto.</p>
         <p class="lead" data-rv style="--i:3" data-en="I'm <strong>Kevin Ribeiro</strong>, IT Governance Analyst at NTT DATA. I work on Service Level Management (SLM), managed services contract governance and AI applied to operations, turning contracts, SLAs and operational data into clear decisions and preventive action.">Sou <strong>Kevin Ribeiro</strong>, Analista de Governança de TI na NTT DATA. Atuo com Gestão de Níveis de Serviço (SLM), governança de contratos de serviços gerenciados e IA aplicada à operação, transformando contratos, SLAs e dado operacional em decisão clara e ação preventiva.</p>
         <div class="ctas" data-rv style="--i:4">
@@ -610,7 +635,7 @@ setTimeout(function(){i.classList.add('out');setTimeout(function(){i.remove();},
 </section>
 
 <!-- ============ ATUAÇÃO ============ -->
-<section class="sec" id="pilares">
+<section class="sec" id="pilares" data-band="papel">
   <span class="cross l"></span><span class="cross r"></span>
   <div class="wrap">
     <div class="sec-head">
@@ -714,7 +739,7 @@ setTimeout(function(){i.classList.add('out');setTimeout(function(){i.remove();},
 </section>
 
 <!-- ============ FERRAMENTAS ============ -->
-<section class="sec" id="stack">
+<section class="sec" id="stack" data-band="papel">
   <span class="cross l"></span><span class="cross r"></span>
   <div class="wrap">
     <div class="sec-head">
@@ -842,7 +867,7 @@ setTimeout(function(){i.classList.add('out');setTimeout(function(){i.remove();},
 </section>
 
 <!-- ============ CONTATO COM O KAPI ============ -->
-<section class="contact grid-bg" id="contato">
+<section class="contact grid-bg" id="contato" data-band="papel">
   <div class="wrap need">
     <div class="need-l">
       <span class="tag" data-rv><span class="n">05</span><span data-en="Contact">Contato</span></span>
@@ -894,7 +919,7 @@ setTimeout(function(){i.classList.add('out');setTimeout(function(){i.remove();},
 
 <footer>
   <div class="wrap foot">
-    <span>Kevin Ribeiro, 2026 · Fortaleza, Ceará · v6</span>
+    <span>Kevin Ribeiro, 2026 · Fortaleza, Ceará</span>
     <span class="tseal"><span class="nn" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span data-en="Made with AI<br><span>Reviewed by me</span>">Feito com IA<br><span>Revisado por mim</span></span></span>
     <a href="#topo" data-en="Back to top">Voltar ao topo</a>
   </div>
@@ -1096,6 +1121,7 @@ function renderProjects(){
       '<span class="more">'+L('Ver estudo de caso','View case study')+' <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></div></article>';
   }).join('');
   updateCount();
+  if(window.__focusCards)window.__focusCards();
 }
 function updateCount(){var n=current==='all'?P.length:P.filter(function(p){return p.cat===current;}).length;countEl.textContent=L(n+' de '+P.length+' projetos',n+' of '+P.length+' projects');}
 filters.addEventListener('click',function(e){var b=e.target.closest('button');if(!b||b.dataset.cat===current)return;var next=b.dataset.cat;
@@ -1209,9 +1235,13 @@ function copyEmail(){var m='johnkevinribeiro@gmail.com';
 $('#copyEmail').addEventListener('click',copyEmail);
 
 /* ---------- tema ---------- */
-function isDark(){return document.documentElement.getAttribute('data-theme')!=='light';}
-function toggleTheme(){var n=isDark()?'light':'dark';vt(function(){document.documentElement.setAttribute('data-theme',n);});try{localStorage.setItem('kr-theme',n);}catch(e){}
-  if(kapis.hero)kapis.hero.say(n==='light'?L('modo claro. <b>papel</b>','light mode. <b>paper</b>'):L('modo escuro. <b>navy</b>','dark mode. <b>navy</b>'),1600);}
+/* três modos: Planta (navy e papel alternados, padrão), Noite (todo navy), Papel (todo claro) */
+function curTheme(){return document.documentElement.getAttribute('data-theme')||'planta';}
+function toggleTheme(){var order=['planta','dark','light'],n=order[(order.indexOf(curTheme())+1)%3];
+  vt(function(){if(n==='planta')document.documentElement.removeAttribute('data-theme');else document.documentElement.setAttribute('data-theme',n);});
+  try{n==='planta'?localStorage.removeItem('kr-theme-v2'):localStorage.setItem('kr-theme-v2',n);}catch(e){}
+  var msg={planta:L('modo <b>planta</b>: navy e papel','<b>blueprint</b> mode: navy and paper'),dark:L('modo <b>noite</b>: tudo navy','<b>night</b> mode: all navy'),light:L('modo <b>papel</b>: tudo claro','<b>paper</b> mode: all light')}[n];
+  var k=kapis.hero&&kapis.hero.visible()?kapis.hero:(kapis.contato&&kapis.contato.visible()?kapis.contato:null);if(k)k.say(msg,1800);else toast(msg.replace(/<[^>]+>/g,''));}
 $('#theme').addEventListener('click',toggleTheme);$('#theme2').addEventListener('click',toggleTheme);
 
 /* ---------- idioma ---------- */
@@ -1230,7 +1260,16 @@ function setLang(l,anim){
     if(window.__kupd)window.__kupd(false);
     if(window.__kwelcome)window.__kwelcome();
   };
-  anim?vt(apply):apply();
+  if(!anim){apply();return;}
+  if(reduce){vt(apply);return;}
+  var root=document.documentElement;root.classList.add('lx-out');
+  setTimeout(function(){
+    apply();root.classList.remove('lx-out');
+    var vh=innerHeight,k=0;
+    $$('[data-en],[data-en-svg],.proj,.kpre,.klog,.filters,.count').forEach(function(el){var r=el.getBoundingClientRect();if(r.bottom<0||r.top>vh||(!r.width&&!r.height))return;
+      el.style.setProperty('--lx',Math.min(k++*22,420)+'ms');el.classList.add('lxi');});
+    setTimeout(function(){$$('.lxi').forEach(function(el){el.classList.remove('lxi');el.style.removeProperty('--lx');});},900);
+  },220);
 }
 $$('[data-lang]').forEach(function(b){b.addEventListener('click',function(){if(b.dataset.lang!==lang)setLang(b.dataset.lang,true);});});
 
@@ -1250,12 +1289,12 @@ if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es
   ['pilares','projetos','stack','trajetoria','contato'].forEach(function(id){io.observe(document.getElementById(id));});}
 
 /* ---------- revelação, diagramas e contadores ao entrar na tela ---------- */
-var rvIO='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(en){if(!en.isIntersecting)return;var el=en.target;rvIO.unobserve(el);el.classList.add('in');
+var rvIO='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(en){if(!en.isIntersecting)return;var el=en.target;rvIO.unobserve(el);el.classList.add('in');var nx=el.nextElementSibling;if(nx&&nx.matches('.d2[data-rv]'))nx.classList.add('in');
   var delay=(parseFloat(getComputedStyle(el).getPropertyValue('--i'))||0)*70+150;
   $$('svg.anim',el).forEach(function(x){setTimeout(function(){play(x);},delay);});
   $$('[data-count]',el).forEach(function(c){setTimeout(function(){count(c,+c.getAttribute('data-count'),+c.getAttribute('data-dec')||0);},delay);});
 });},{rootMargin:'0px 0px -6% 0px',threshold:.06}):null;
-function observe(root){$$('[data-rv]',root).forEach(function(el){if(el.classList.contains('in'))return;if(rvIO&&!reduce)rvIO.observe(el);else{el.classList.add('in');$$('svg.anim',el).forEach(function(x){x.classList.add('on');});}});}
+function observe(root){$$('[data-rv]',root).forEach(function(el){if(el.classList.contains('in'))return;var pv=el.previousElementSibling;if(rvIO&&!reduce){if(!(el.matches('.d2')&&pv&&pv.hasAttribute('data-rv')))rvIO.observe(el);}else{el.classList.add('in');$$('svg.anim',el).forEach(function(x){x.classList.add('on');});}});}
 
 /* ---------- mouse: grade acesa no hero, painel em profundidade, luz nos cartões ---------- */
 var hero=$('.hero'),agentIn=$('#agentIn');
@@ -1264,6 +1303,24 @@ if(hover&&!reduce){
     var ar=agentIn.getBoundingClientRect(),dx=(e.clientX-(ar.left+ar.width/2))/innerWidth,dy=(e.clientY-(ar.top+ar.height/2))/innerHeight;agentIn.style.transform='translate('+(dx*-14).toFixed(1)+'px,'+(dy*-10).toFixed(1)+'px)';},{passive:true});
   hero.addEventListener('pointerleave',function(){hero.classList.remove('lit');agentIn.style.transform='';});
   document.addEventListener('pointermove',function(e){var c=e.target.closest&&e.target.closest('.card');if(!c)return;var r=c.getBoundingClientRect();c.style.setProperty('--cx',(e.clientX-r.left)+'px');c.style.setProperty('--cy',(e.clientY-r.top)+'px');},{passive:true});
+}
+
+/* ---------- toque e rolagem: o que o mouse faz no desktop ---------- */
+if(!hover&&!reduce){
+  /* cartão no centro da tela ganha luz, borda e replay do diagrama */
+  var focusIO='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(en){var c=en.target;
+    if(en.isIntersecting){c.classList.add('focus');c.style.setProperty('--cx','50%');c.style.setProperty('--cy','35%');var sv=$('.art svg',c)||$('.viz svg',c);var now=Date.now();if(sv&&c.classList.contains('in')&&now-(c._pl||0)>3000){c._pl=now;play(sv,true);}}
+    else c.classList.remove('focus');});},{rootMargin:'-38% 0px -42% 0px'}):null;
+  window.__focusCards=function(){if(focusIO)$$('.card').forEach(function(c){focusIO.observe(c);});};
+  window.__focusCards();
+  /* a luz do cartão acompanha o dedo */
+  document.addEventListener('touchmove',function(e){var t=e.touches[0],c=t&&document.elementFromPoint(t.clientX,t.clientY);c=c&&c.closest&&c.closest('.card');if(!c)return;var r=c.getBoundingClientRect();c.style.setProperty('--cx',(t.clientX-r.left)+'px');c.style.setProperty('--cy',(t.clientY-r.top)+'px');},{passive:true});
+  /* grade do topo acende onde o dedo toca e segue a rolagem */
+  var lit=function(x,y){var r=hero.getBoundingClientRect();hero.style.setProperty('--mx',(x-r.left)+'px');hero.style.setProperty('--my',(y-r.top)+'px');hero.classList.add('lit');};
+  hero.addEventListener('touchstart',function(e){var t=e.touches[0];lit(t.clientX,t.clientY);},{passive:true});
+  hero.addEventListener('touchmove',function(e){var t=e.touches[0];lit(t.clientX,t.clientY);},{passive:true});
+  addEventListener('scroll',function(){var r=hero.getBoundingClientRect();if(r.bottom<0)return;var y=Math.min(r.height-80,innerHeight*0.45-r.top);hero.style.setProperty('--my',y+'px');hero.style.setProperty('--mx',(innerWidth*0.5+Math.sin(y/140)*innerWidth*0.3)+'px');hero.classList.add('lit');},{passive:true});
+  hero.classList.add('lit');hero.style.setProperty('--mx','70%');hero.style.setProperty('--my','30%');
 }
 
 /* ---------- Kapi: anda em passos de pixel, pisca e responde ---------- */
@@ -1275,6 +1332,7 @@ function Kapi(rail,lines){
   function stop(){clearInterval(walk);walk=null;el.classList.remove('step');}
   function tick(){var d=target-x;if(Math.abs(d)<U){stop();return;}x+=d>0?U:-U;el.classList.toggle('left',d<0);el.classList.toggle('step');set();place();}
   x=target=Math.max(0,Math.round(maxX()*0.62/U)*U);set();
+  this.visible=function(){return vis;};
   this.go=function(px){target=Math.max(0,Math.min(maxX(),Math.round(px/U)*U));if(!walk&&!reduce&&Math.abs(target-x)>=U)walk=setInterval(tick,80);};
   this.say=function(html,ms){say.innerHTML=html;place();say.classList.add('on');clearTimeout(sayT);sayT=setTimeout(function(){say.classList.remove('on');},ms||2800);};
   this.cheer=function(html){self.say(html);if(reduce)return;[0,160,320,480].forEach(function(t,i){setTimeout(function(){el.classList.toggle('hop',i%2===0);},t);});};
@@ -1283,7 +1341,7 @@ function Kapi(rail,lines){
   if('IntersectionObserver' in window)new IntersectionObserver(function(es){vis=es[0].isIntersecting;}).observe(rail);
   rail.closest('section').addEventListener('pointermove',function(e){if(e.pointerType!=='mouse')return;var r=rail.getBoundingClientRect();self.go(e.clientX-r.left-W/2);},{passive:true});
   if(!reduce){
-    if(!hover)setInterval(function(){if(vis&&!document.hidden)self.go(Math.random()*maxX());},7000);
+    if(!hover)addEventListener('scroll',function(){if(!vis)return;var r=rail.getBoundingClientRect(),q=1-Math.max(0,Math.min(1,r.top/innerHeight));self.go(q*maxX());},{passive:true});
     (function blink(){setTimeout(function(){if(vis&&!document.hidden){el.classList.add('blink');setTimeout(function(){el.classList.remove('blink');},140);}blink();},2000+Math.random()*4000);})();
   }
 }
@@ -1349,7 +1407,9 @@ window.__kwelcome=function(){klog.innerHTML='';kmsg(L('oi, eu sou o <b>kapi</b>.
 if(/Mac|iPhone|iPad/.test(navigator.platform||''))$('#kbd').textContent='Cmd K';
 upd(false);
 var introOn=!!document.getElementById('intro');
-setTimeout(function(){play($('#heroChart'));$$('#agent [data-count]').forEach(function(c){count(c,+c.dataset.count,+c.dataset.dec||0);});},reduce?0:(introOn?1750:350));
+(function(){var hc=$('#heroChart'),done=false;function go(){if(done)return;done=true;play(hc);$$('#agent [data-count]').forEach(function(c){count(c,+c.dataset.count,+c.dataset.dec||0);});}
+  var start=function(){if('IntersectionObserver' in window){var o=new IntersectionObserver(function(es){if(es[0].isIntersecting){o.disconnect();setTimeout(go,150);}},{threshold:.35});o.observe(hc);}else go();};
+  setTimeout(start,reduce?0:(introOn?1750:300));})();
 var m=location.hash.match(/^#caso-(.+)$/);if(m)setTimeout(function(){var c=$('.proj[data-case="'+m[1]+'"]');openCase(m[1],c);},introOn?1800:400);
 if(window.console&&console.log)console.log('%c      ▄██▄▄▄\n▄███████▄██▀█\n███████████▀▀\n▀██▀█▀██▀█   ██\n\nkapi: regra, dono e métrica.','font-family:monospace;color:#FFB020');
 })();
