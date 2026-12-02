@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Naem · três caminhos</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Figtree:wght@400;500;600&family=Fraunces:opsz,wght,SOFT@9..144,300..700,0..100&family=Instrument+Sans:wght@400;500;600&family=Jost:wght@300;400;500&family=Outfit:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE   tender, artesanal, de praia: pouca cor por proposta, muito ar
+IDEA    três amostras de tecido presas num quadro: cada proposta é um mundo inteiro, de ponta a ponta da tela
+PICTURE a marca grande sobre o seu próprio chão de cor, depois aplicada nas bolsas reais da Naem
+COLOUR  cada faixa usa só a paleta da sua proposta; a moldura é branca e neutra
+TYPE    Instrument Sans na moldura; cada proposta com o seu par de letras
+*/
+:root{--bg:#fff;--ink:#1d1d1b;--mute:#5b5b57;--line:#e4e2dc}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(36px,5vw,80px) max(5vw,16px)}
+h1,h2,h3{margin:0;font-weight:500;text-wrap:balance;line-height:1.08}
+h1{font-size:clamp(34px,5vw,52px);letter-spacing:-.01em}
+h2{font-size:clamp(32px,4.4vw,48px)}
+h3{font-size:20px;margin-bottom:10px}
+p{margin:0 0 12px;max-width:66ch}
+.lead{font-size:18px;color:var(--mute)}
+nav.scroll{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px}
+nav.scroll a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:99px;color:inherit;text-decoration:none;font-weight:500}
+nav.scroll a:hover,nav.scroll a:focus-visible{background:#f3f1ec;outline:none}
+.keep{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px;margin-top:32px}
+.keep div{border-top:2px solid var(--ink);padding-top:12px}
+.keep b{display:block;margin-bottom:4px}
+.keep p{color:var(--mute);font-size:15px}
+
+/* proposta */
+.opt{color:var(--ink2);background:var(--ground)}
+.opt .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:center}
+.tagname{font-size:15px;opacity:.8;margin-bottom:10px}
+.opt h2{font-family:var(--fd);font-weight:var(--fdw,500)}
+.opt p{font-family:var(--fb)}
+.stage{background:var(--stage);border-radius:6px;aspect-ratio:5/4;display:grid;place-items:center;padding:8%;position:relative;overflow:hidden}
+.lock{display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--logo)}
+.lock svg{width:clamp(90px,14vw,150px);height:auto}
+.wm{font-family:var(--fw);font-weight:var(--fww,500);font-size:clamp(54px,8vw,92px);line-height:.9;color:var(--logo);white-space:nowrap}
+.wm .ae{letter-spacing:var(--lig,-.07em)}
+.sub{font-family:var(--fb);font-size:clamp(12px,1.2vw,14px);color:var(--logo);opacity:.85;letter-spacing:.02em}
+.row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:clamp(28px,4vw,48px)}
+.tile{border-radius:6px;aspect-ratio:1;display:grid;place-items:center;padding:14%}
+.tile svg{width:62%;height:auto}
+.tile .wm{font-size:clamp(28px,3.6vw,44px)}
+.cap{font-family:var(--fb);font-size:13px;margin-top:6px;opacity:.8}
+.pal{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:clamp(28px,4vw,48px)}
+.sw{border-radius:6px;height:96px;padding:10px;display:flex;flex-direction:column;justify-content:flex-end;font-family:var(--fb);font-size:13px;line-height:1.3}
+.sw b{font-weight:600;font-size:14px}
+.apps{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1fr);gap:clamp(14px,2vw,24px);margin-top:clamp(28px,4vw,48px);align-items:start}
+.post{position:relative;aspect-ratio:4/5;border-radius:6px;overflow:hidden;background:#ccc}
+.post img{width:100%;height:100%;object-fit:cover}
+.post .bar{position:absolute;left:0;right:0;bottom:0;padding:18px 18px 16px;background:var(--barbg);color:var(--barink)}
+.post .bar .q{font-family:var(--fd);font-size:clamp(20px,2.2vw,26px);line-height:1.1;margin-bottom:6px}
+.post .bar small{font-family:var(--fb);font-size:13px;opacity:.85}
+.post .mark{position:absolute;top:14px;left:50%;transform:translateX(-50%);color:var(--postmark);display:flex;flex-direction:column;align-items:center}
+.post .mark svg{width:34px;height:auto}
+.post .mark .wm{font-size:22px;color:inherit}
+.side{display:grid;gap:clamp(14px,2vw,24px)}
+.avatar{display:flex;align-items:center;gap:14px;background:#fff;color:#111;border-radius:6px;padding:14px;font:14px/1.35 "Instrument Sans",sans-serif}
+.avatar .ring{flex:none;width:76px;height:76px;border-radius:50%;padding:3px;border:2px solid #d9d9d9}
+.avatar .in{width:100%;height:100%;border-radius:50%;background:var(--avbg);display:grid;place-items:center}
+.avatar .in svg{width:58%;height:auto;color:var(--avink)}
+.avatar small{color:#666;display:block}
+.hl{display:flex;gap:10px;margin-top:10px}
+.hl span{width:44px;height:44px;border-radius:50%;background:var(--hlbg);border:2px solid #fff;outline:1px solid #ddd;display:grid;place-items:center}
+.hl svg{width:20px;height:20px;color:var(--hlink)}
+.tag{position:relative;background:var(--tagbg);color:var(--tagink);border-radius:10px 10px 10px 10px;aspect-ratio:3/2;display:grid;place-items:center;box-shadow:inset 0 0 0 6px var(--tagbg),inset 0 0 0 7px color-mix(in srgb,var(--tagink) 45%,transparent)}
+.tag::before{content:"";position:absolute;left:14px;top:50%;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:var(--ground);box-shadow:inset 0 1px 2px rgba(0,0,0,.35)}
+.tag .lock{color:var(--tagink)}
+.tag .lock svg{width:40px}
+.tag .wm{font-size:clamp(30px,3.4vw,40px);color:var(--tagink)}
+.story{aspect-ratio:9/16;border-radius:6px;background:var(--storybg);color:var(--storyink);padding:12% 10%;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+.story .q{font-family:var(--fd);font-size:clamp(20px,2.3vw,28px);line-height:1.1}
+.story .btn{align-self:flex-start;font-family:var(--fb);font-size:13px;background:var(--storyink);color:var(--storybg);border-radius:99px;padding:8px 14px}
+.why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,40px);margin-top:clamp(28px,4vw,48px);font-family:var(--fb)}
+.why div{border-top:1px solid currentColor;padding-top:12px}
+.why b{display:block;margin-bottom:6px;font-weight:600}
+.why p{font-size:15px;opacity:.9}
+
+/* A — Maré */
+#a{--ground:#EFE1C6;--ink2:#0F3F52;--stage:#FBF6EC;--logo:#0F5C78;--fd:"Fraunces",serif;--fw:"Fraunces",serif;--fb:"Figtree",sans-serif;--barbg:#0F5C78;--barink:#FBF6EC;--postmark:#FBF6EC;--avbg:#EFE1C6;--avink:#0F5C78;--hlbg:#6CC3C0;--hlink:#0F3F52;--tagbg:#D4573A;--tagink:#FBF6EC;--storybg:#6CC3C0;--storyink:#0F3F52;--acc:#D4573A}
+#a .wm,#a h2,#a .q{font-variation-settings:"SOFT" 100,"opsz" 120}
+/* B — Caiada */
+#b{--ground:#F5F2EA;--ink2:#1A2C66;--stage:#FFFFFF;--logo:#1D3E9E;--fd:"Cormorant Garamond",serif;--fw:"Cormorant Garamond",serif;--fb:"Jost",sans-serif;--fww:500;--lig:-.04em;--barbg:#F5F2EA;--barink:#1D3E9E;--postmark:#1D3E9E;--avbg:#1D3E9E;--avink:#F5F2EA;--hlbg:#F5F2EA;--hlink:#1D3E9E;--tagbg:#D6C7AE;--tagink:#1D3E9E;--storybg:#1D3E9E;--storyink:#F5F2EA;--acc:#707552}
+#b .wm{font-size:clamp(60px,9vw,104px)}
+/* C — Piscina */
+#c{--ground:#67BFD0;--ink2:#123548;--stage:#F3F6F2;--logo:#1F4560;--fd:"Outfit",sans-serif;--fdw:300;--fw:"Outfit",sans-serif;--fww:300;--fb:"Outfit",sans-serif;--lig:-.035em;--barbg:#F3F6F2;--barink:#1F4560;--postmark:#F3F6F2;--avbg:#F3F6F2;--avink:#1F4560;--hlbg:#67BFD0;--hlink:#F3F6F2;--tagbg:#F0A58C;--tagink:#1F4560;--storybg:#F3F6F2;--storyink:#1F4560;--acc:#F0A58C;
+  background-image:linear-gradient(rgba(255,255,255,.22) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.22) 1px,transparent 1px);background-size:44px 44px}
+#c .stage{background-image:radial-gradient(ellipse at 30% 20%,#fff 0,transparent 60%)}
+
+/* fim */
+.cmp{width:100%;border-collapse:collapse;margin-top:28px;font-size:15px}
+.cmp th,.cmp td{text-align:left;vertical-align:top;padding:12px 14px 12px 0;border-bottom:1px solid var(--line)}
+.cmp th{font-weight:600}
+.cmp td:first-child{font-weight:600;white-space:nowrap}
+.next{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:18px;margin-top:28px}
+.next div{background:#f6f4ef;border-radius:6px;padding:18px}
+.next p{font-size:15px;color:var(--mute);margin:0}
+.note{font-size:13px;color:var(--mute);margin-top:22px}
+
+@media(max-width:900px){.opt .top{grid-template-columns:minmax(0,1fr)}.apps{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.apps .post{grid-column:1/-1;max-width:480px}.why{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.story{max-width:320px}.row{grid-template-columns:repeat(2,minmax(0,1fr))}.pal{grid-template-columns:repeat(2,minmax(0,1fr))}.pal .sw:first-child{grid-column:1/-1}.apps{grid-template-columns:minmax(0,1fr)}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start;white-space:normal!important}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;font-weight:600}}
+@media(prefers-reduced-motion:no-preference){.lock svg .wave{stroke-dasharray:6 0;animation:sway 6s ease-in-out infinite alternate}@keyframes sway{to{transform:translateX(-8px)}}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+  <path id="heart" d="M50 88C20 66 6 48 6 32 6 18 17 8 30 8c10 0 17 6 20 14 3-8 10-14 20-14 13 0 24 10 24 24 0 16-14 34-44 56Z"/>
+  <clipPath id="hc"><use href="#heart"/></clipPath>
+  <!-- novelo em coração: contorno + voltas do cordão -->
+  <g id="novelo" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+    <use href="#heart" style="stroke-width:calc(5px * var(--k,1))"/>
+    <g clip-path="url(#hc)" style="stroke-width:calc(3.6px * var(--k,1))">
+      <path d="M-4 34Q50 16 104 34"/><path d="M-4 52Q50 34 104 52"/><path d="M-4 70Q50 52 104 70"/>
+      <path d="M66 -2Q80 46 46 100"/>
+    </g>
+  </g>
+  <!-- A · Maré -->
+  <symbol id="s-mare" viewBox="0 0 170 128">
+    <g transform="translate(6 4) scale(.92)"><use href="#novelo"/></g>
+    <g transform="translate(96 30) scale(.6)"><use href="#novelo" style="--k:1.5"/></g>
+    <path class="wave" d="M14 116c12-9 24-9 36 0s24 9 36 0 24-9 36 0 24 9 36 0" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/>
+  </symbol>
+  <!-- B · Caiada -->
+  <symbol id="s-caiada" viewBox="0 0 100 132">
+    <path d="M12 128V60a38 38 0 0 1 76 0v68" fill="none" stroke="currentColor" stroke-width="3"/>
+    <g fill="none" stroke-linecap="round">
+      <g id="cb1" transform="translate(20 50) scale(.36)"><use href="#heart" stroke="currentColor" stroke-width="15"/><use href="#heart" stroke="var(--gap,#fff)" stroke-width="6"/></g>
+      <g transform="translate(44 50) scale(.36)"><use href="#heart" stroke="currentColor" stroke-width="15"/><use href="#heart" stroke="var(--gap,#fff)" stroke-width="6"/></g>
+      <clipPath id="cbx"><rect x="40" y="48" width="12" height="16"/></clipPath>
+      <g clip-path="url(#cbx)"><use href="#cb1"/></g>
+    </g>
+    <path d="M12 98h76" stroke="currentColor" stroke-width="2"/>
+    <path d="M24 108c6-4 12-4 18 0s12 4 18 0 12-4 18 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    <path d="M36 118c5-3 9-3 14 0s9 3 14 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+  </symbol>
+  <!-- C · Nó -->
+  <symbol id="s-no" viewBox="0 0 100 132">
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="6">
+      <path d="M50 24C47 15 40 8 30 8 17 8 6 18 6 32c0 16 14 34 44 56l18 24" stroke="var(--c1,currentColor)"/>
+      <path d="M50 24c3-9 10-16 20-16 13 0 24 10 24 24 0 16-14 34-44 56l-18 24" stroke="var(--gap,#fff)" stroke-width="12"/>
+      <path d="M50 24c3-9 10-16 20-16 13 0 24 10 24 24 0 16-14 34-44 56l-18 24" stroke="var(--c2,currentColor)"/>
+      <path d="M32 112l-6 14M32 112l-1 16M32 112l4 14" stroke="var(--c2,currentColor)" stroke-width="3"/>
+      <path d="M68 112l6 14M68 112l1 16M68 112l-4 14" stroke="var(--c1,currentColor)" stroke-width="3"/>
+    </g>
+  </symbol>
+</defs>
+</svg>
+
+<header class="band">
+  <div class="wrap">
+    <h1>Naem Macramê: três caminhos para a nova marca</h1>
+    <p class="lead" style="margin-top:16px">Antes do brand book, do Instagram e do site, escolha uma direção. As três partem do que a Naem já tem e levam a marca para o mar: o litoral do Nordeste, o branco do Mediterrâneo e a luz parada das manhãs de piscina. As simulações usam as bolsas reais do perfil.</p>
+    <nav class="scroll" aria-label="Propostas"><a href="#a">A · Maré</a><a href="#b">B · Caiada</a><a href="#c">C · Nó</a><a href="#escolha">Comparar e escolher</a></nav>
+    <div class="keep">
+      <div><b>O que fica</b><p>Os dois corações de cordão, o nome NaeM com o "ae" colado e a frase que já é da casa: feita à mão, nó por nó.</p></div>
+      <div><b>O que muda</b><p>Sai o marrom sobre bege, comum a muitas marcas artesanais. Entram cores de mar, areia e cal, que conversam com as fotos em Salvador e na praia.</p></div>
+      <div><b>Estética liminar</b><p>Li como espaços de passagem, calmos e cheios de luz: porta caiada, horizonte vazio, azulejo de piscina. Cada proposta usa isso de um jeito.</p></div>
+    </div>
+  </div>
+</header>
+
+<!-- ======================= A ======================= -->
+<section class="band opt" id="a">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <div class="tagname">Proposta A</div>
+        <h2>Maré: o novelo que vira onda</h2>
+        <p style="margin-top:14px">É a evolução mais próxima da marca de hoje. Os dois corações de cordão continuam lá, redesenhados com traço firme, e o fio que sobra embaixo vira a linha do mar. As cores vêm do litoral do Nordeste: azul de jangada, verde de água rasa, areia e o vermelho do urucum.</p>
+        <p>O nome ganha uma serifa macia e arredondada, que tem jeito de coisa feita à mão sem parecer improvisada.</p>
+      </div>
+      <div class="stage">
+        <div class="lock"><svg aria-label="Símbolo Naem Maré" viewBox="0 0 170 128"><use href="#s-mare"/></svg><div class="wm">N<span class="ae">ae</span>M</div><div class="sub">macramê feito à mão</div></div>
+      </div>
+    </div>
+    <div class="row">
+      <div><div class="tile" style="background:#0F5C78;color:#FBF6EC"><div class="lock" style="color:#FBF6EC"><svg style="width:70%" viewBox="0 0 170 128"><use href="#s-mare"/></svg></div></div><div class="cap">Símbolo em negativo</div></div>
+      <div><div class="tile" style="background:#D4573A"><div class="wm" style="color:#FBF6EC">N<span class="ae">ae</span>M</div></div><div class="cap">Assinatura em urucum</div></div>
+      <div><div class="tile" style="background:#6CC3C0;color:#0F3F52"><svg viewBox="0 0 170 128"><use href="#s-mare"/></svg></div><div class="cap">Símbolo sobre água rasa</div></div>
+      <div><div class="tile" style="background:#FBF6EC;color:#0F5C78"><svg style="width:48%" viewBox="0 0 170 128"><use href="#s-mare"/></svg></div><div class="cap">Tamanho mínimo, ícone</div></div>
+    </div>
+    <div class="pal">
+      <div class="sw" style="background:#0F5C78;color:#FBF6EC"><b>Jangada</b>#0F5C78</div>
+      <div class="sw" style="background:#6CC3C0;color:#0F3F52"><b>Água rasa</b>#6CC3C0</div>
+      <div class="sw" style="background:#EFE1C6;color:#0F3F52;box-shadow:inset 0 0 0 1px rgba(15,63,82,.25)"><b>Areia</b>#EFE1C6</div>
+      <div class="sw" style="background:#D4573A;color:#FBF6EC"><b>Urucum</b>#D4573A</div>
+      <div class="sw" style="background:#FBF6EC;color:#0F3F52"><b>Algodão cru</b>#FBF6EC</div>
+    </div>
+    <div class="apps">
+      <div class="post"><img src="img/a-verde.jpg" alt="Bolsa redonda verde com conchas"><div class="bar"><svg viewBox="0 0 170 128" style="width:46px;float:right;color:#FBF6EC"><use href="#s-mare"/></svg><div class="q">Feita à mão, nó por nó.</div><small>Bolsa Concha · verde mata · encomendas pelo WhatsApp</small></div></div>
+      <div class="side">
+        <div class="avatar"><div class="ring"><div class="in"><svg viewBox="0 0 170 128"><use href="#s-mare"/></svg></div></div><div><b>naem.macrame</b><small>Bolsas em macramê, feitas à mão no Nordeste</small><div class="hl"><span><svg viewBox="0 0 170 128"><use href="#s-mare"/></svg></span><span style="background:#D4573A"></span><span style="background:#0F5C78"></span><span style="background:#EFE1C6"></span></div></div></div>
+        <div class="tag"><div class="lock"><svg viewBox="0 0 170 128"><use href="#s-mare"/></svg><div class="wm">N<span class="ae">ae</span>M</div></div></div>
+        <div class="cap">Etiqueta de couro e perfil do Instagram</div>
+      </div>
+      <div class="story"><div class="lock" style="color:var(--storyink);align-items:flex-start"><svg style="width:56px" viewBox="0 0 170 128"><use href="#s-mare"/></svg></div><div class="q">Encomendas abertas para o verão.</div><div class="btn">Chama no WhatsApp</div></div>
+    </div>
+    <div class="why">
+      <div><b>Sensação</b><p>Sol, sal e cor. Leve e alegre, perto das fotos no Pelourinho e na orla.</p></div>
+      <div><b>Força</b><p>Quem já segue a Naem reconhece na hora. A onda deixa claro o lado praia.</p></div>
+      <div><b>Cuidado</b><p>É a mais colorida. Pede disciplina para usar o urucum só como destaque.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= B ======================= -->
+<section class="band opt" id="b" style="--gap:#fff">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <div class="tagname">Proposta B</div>
+        <h2>Caiada: dois corações na porta do mar</h2>
+        <p style="margin-top:14px">Um arco de casa caiada, desses de vila grega ou de Trancoso, emoldura os dois corações. Eles agora são um cordão de verdade, entrelaçado, nascendo sobre a linha do horizonte. É a mais silenciosa das três: muito branco, um azul profundo e nada mais.</p>
+        <p>O nome usa uma serifa clássica e fina, que coloca a bolsa artesanal no mesmo lugar de uma peça de luxo.</p>
+      </div>
+      <div class="stage">
+        <div class="lock"><svg aria-label="Símbolo Naem Caiada" viewBox="0 0 100 132"><use href="#s-caiada"/></svg><div class="wm">N<span class="ae">ae</span>M</div><div class="sub" style="font-weight:300;letter-spacing:.18em">MACRAMÊ À MÃO</div></div>
+      </div>
+    </div>
+    <div class="row">
+      <div><div class="tile" style="background:#1D3E9E;color:#F5F2EA;--gap:#1D3E9E"><svg viewBox="0 0 100 132"><use href="#s-caiada"/></svg></div><div class="cap">Símbolo em negativo</div></div>
+      <div><div class="tile" style="background:#B9D0EA"><div class="wm" style="color:#1D3E9E">N<span class="ae">ae</span>M</div></div><div class="cap">Assinatura sobre céu</div></div>
+      <div><div class="tile" style="background:#D6C7AE;color:#1D3E9E;--gap:#D6C7AE"><svg viewBox="0 0 100 132"><use href="#s-caiada"/></svg></div><div class="cap">Símbolo sobre pedra</div></div>
+      <div><div class="tile" style="background:#fff;color:#707552"><svg style="width:44%" viewBox="0 0 100 132"><use href="#s-caiada"/></svg></div><div class="cap">Versão oliveira</div></div>
+    </div>
+    <div class="pal">
+      <div class="sw" style="background:#1D3E9E;color:#F5F2EA"><b>Egeu</b>#1D3E9E</div>
+      <div class="sw" style="background:#B9D0EA;color:#1A2C66"><b>Céu de agosto</b>#B9D0EA</div>
+      <div class="sw" style="background:#F5F2EA;color:#1A2C66;box-shadow:inset 0 0 0 1px rgba(26,44,102,.25)"><b>Cal</b>#F5F2EA</div>
+      <div class="sw" style="background:#D6C7AE;color:#1A2C66"><b>Pedra</b>#D6C7AE</div>
+      <div class="sw" style="background:#707552;color:#F5F2EA"><b>Oliveira</b>#707552</div>
+    </div>
+    <div class="apps">
+      <div class="post" style="--gap:#F5F2EA"><img src="img/b-branca.jpg" alt="Bolsa branca de macramê com alças de madeira"><div class="bar" style="text-align:center"><div class="lock" style="flex-direction:row;justify-content:center;gap:10px;margin-bottom:8px"><svg style="width:26px" viewBox="0 0 100 132"><use href="#s-caiada"/></svg></div><div class="q" style="font-style:italic">O feito à mão é o verdadeiro luxo.</div><small>Bolsa Nuvem · cal</small></div></div>
+      <div class="side">
+        <div class="avatar"><div class="ring"><div class="in" style="--gap:#1D3E9E"><svg viewBox="0 0 100 132"><use href="#s-caiada"/></svg></div></div><div><b>naem.macrame</b><small>Bolsas em macramê, feitas à mão</small><div class="hl"><span style="--gap:#F5F2EA"><svg viewBox="0 0 100 132"><use href="#s-caiada"/></svg></span><span style="background:#1D3E9E"></span><span style="background:#B9D0EA"></span><span style="background:#D6C7AE"></span></div></div></div>
+        <div class="tag" style="--gap:#D6C7AE"><div class="lock"><div class="wm">N<span class="ae">ae</span>M</div></div></div>
+        <div class="cap">Etiqueta de couro e perfil do Instagram</div>
+      </div>
+      <div class="story" style="--gap:#1D3E9E"><div class="lock" style="color:var(--storyink);align-items:flex-start"><svg style="width:44px" viewBox="0 0 100 132"><use href="#s-caiada"/></svg></div><div class="q" style="font-style:italic">Cada bolsa leva dias. Cada nó, uma escolha.</div><div class="btn">Encomendar</div></div>
+    </div>
+    <div class="why">
+      <div><b>Sensação</b><p>Calma, sombra fresca, verão longo. Mediterrâneo com luz de fim de tarde.</p></div>
+      <div><b>Força</b><p>Eleva o preço percebido. Funciona muito bem com fotos limpas em fundo claro.</p></div>
+      <div><b>Cuidado</b><p>Afasta mais da marca atual. O símbolo com arco precisa de pelo menos 24 px para ler bem.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= C ======================= -->
+<section class="band opt" id="c" style="--gap:#F3F6F2;--c1:#1F4560;--c2:#E07F63">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <div class="tagname">Proposta C</div>
+        <h2>Nó: dois cordões, um coração</h2>
+        <p style="margin-top:14px">Os dois corações viram um só, feito de dois cordões que se cruzam e terminam em franja, como o acabamento de uma bolsa. Cada cordão tem a sua cor: duas mãos, uma peça. É a proposta mais moderna, com ar de piscina vazia ao meio-dia e azulejo molhado.</p>
+        <p>O nome vai para minúsculas, numa letra redonda e leve. O "ae" continua colado.</p>
+      </div>
+      <div class="stage">
+        <div class="lock"><svg aria-label="Símbolo Naem Nó" viewBox="0 0 100 132"><use href="#s-no"/></svg><div class="wm">n<span class="ae">ae</span>m</div><div class="sub">bolsas de macramê</div></div>
+      </div>
+    </div>
+    <div class="row">
+      <div><div class="tile" style="background:#1F4560;--gap:#1F4560;--c1:#F3F6F2;--c2:#F0A58C"><svg viewBox="0 0 100 132"><use href="#s-no"/></svg></div><div class="cap">Símbolo em negativo</div></div>
+      <div><div class="tile" style="background:#F0A58C"><div class="wm" style="color:#1F4560">n<span class="ae">ae</span>m</div></div><div class="cap">Assinatura em coral</div></div>
+      <div><div class="tile" style="background:#5AAFC1;--gap:#67BFD0;--c1:#F3F6F2;--c2:#1F4560"><svg viewBox="0 0 100 132"><use href="#s-no"/></svg></div><div class="cap">Símbolo sobre azulejo</div></div>
+      <div><div class="tile" style="background:#F3F6F2;--c1:#1F4560;--c2:#1F4560"><svg style="width:42%" viewBox="0 0 100 132"><use href="#s-no"/></svg></div><div class="cap">Versão de uma cor</div></div>
+    </div>
+    <div class="pal">
+      <div class="sw" style="background:#67BFD0;color:#123548;box-shadow:inset 0 0 0 1px rgba(255,255,255,.7)"><b>Azulejo</b>#67BFD0</div>
+      <div class="sw" style="background:#1F4560;color:#F3F6F2"><b>Sombra</b>#1F4560</div>
+      <div class="sw" style="background:#F3F6F2;color:#123548"><b>Sal</b>#F3F6F2</div>
+      <div class="sw" style="background:#F0A58C;color:#123548"><b>Coral</b>#F0A58C</div>
+      <div class="sw" style="background:#C2A57F;color:#123548"><b>Areia molhada</b>#C2A57F</div>
+    </div>
+    <div class="apps">
+      <div class="post" style="--gap:#F3F6F2;--c1:#1F4560;--c2:#E07F63"><img src="img/c-mostarda.jpg" alt="Bolsa redonda mostarda com estrela-do-mar"><div class="bar" style="display:flex;justify-content:space-between;align-items:end;gap:12px"><div><div class="q">Bolsa Concha</div><small>mostarda · sob encomenda</small></div><svg style="width:30px;flex:none" viewBox="0 0 100 132"><use href="#s-no"/></svg></div></div>
+      <div class="side">
+        <div class="avatar"><div class="ring"><div class="in" style="--gap:#F3F6F2"><svg viewBox="0 0 100 132"><use href="#s-no"/></svg></div></div><div><b>naem.macrame</b><small>Bolsas em macramê, feitas à mão</small><div class="hl"><span style="--gap:#67BFD0;--c1:#F3F6F2;--c2:#1F4560"><svg viewBox="0 0 100 132"><use href="#s-no"/></svg></span><span style="background:#F0A58C"></span><span style="background:#1F4560"></span><span style="background:#F3F6F2"></span></div></div></div>
+        <div class="tag" style="--gap:#F0A58C;--c1:#1F4560;--c2:#1F4560"><div class="lock" style="flex-direction:row;gap:12px"><svg style="width:30px" viewBox="0 0 100 132"><use href="#s-no"/></svg><div class="wm">n<span class="ae">ae</span>m</div></div></div>
+        <div class="cap">Etiqueta de couro e perfil do Instagram</div>
+      </div>
+      <div class="story" style="--gap:#F3F6F2"><div class="lock" style="align-items:flex-start"><svg style="width:40px" viewBox="0 0 100 132"><use href="#s-no"/></svg></div><div class="q">Qual cor fica com você neste verão?</div><div class="btn">Responder</div></div>
+    </div>
+    <div class="why">
+      <div><b>Sensação</b><p>Fresca, limpa, um pouco sonhadora. A mais "liminar" das três.</p></div>
+      <div><b>Força</b><p>O símbolo é simples e vira carimbo, bordado, ícone de destaque e marca d'água com facilidade.</p></div>
+      <div><b>Cuidado</b><p>É a ruptura maior: as minúsculas e a letra sem serifa mudam o tom da marca.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="escolha">
+  <div class="wrap">
+    <h2 style="font-size:clamp(30px,4vw,42px)">Comparar e escolher</h2>
+    <table class="cmp stack">
+      <thead><tr><th>Proposta</th><th>Mar de referência</th><th>Distância da marca atual</th><th>Melhor para</th></tr></thead>
+      <tbody>
+        <tr><td>A · Maré</td><td>Nordeste: Salvador, jangada, recife de corais</td><td>Pequena</td><td>Manter quem já conhece a Naem e ganhar cor</td></tr>
+        <tr><td>B · Caiada</td><td>Mediterrâneo: cal, arco, azul profundo</td><td>Média</td><td>Subir o valor percebido e vender peças maiores</td></tr>
+        <tr><td>C · Nó</td><td>Piscina e maré baixa, luz parada</td><td>Grande</td><td>Uma marca nova, jovem, fácil de reproduzir em tudo</td></tr>
+      </tbody>
+    </table>
+    <h3 style="margin-top:40px">Depois da sua escolha</h3>
+    <div class="next">
+      <div><b>Brand book</b><p>Posicionamento, voz, logo e versões, área de proteção, usos permitidos e proibidos, paleta e variações, tipografia, fotografia e padrões.</p></div>
+      <div><b>Instagram</b><p>Modelos de post, carrossel, stories, capa de Reels, destaques e anúncio, prontos para reaproveitar.</p></div>
+      <div><b>Site da Naem</b><p>Portfólio com todas as bolsas, cada uma com botão de encomenda direto no WhatsApp.</p></div>
+      <div><b>Outras mídias</b><p>Etiqueta, cartão, adesivo, embalagem e assinatura de e-mail.</p></div>
+    </div>
+    <p style="margin-top:28px">Para seguir, responda com a letra. Dá para misturar, por exemplo: símbolo da A com as cores da B.</p>
+    <p class="note">Fotos: bolsas do perfil @naem.macrame. Nomes de produto nas simulações são exemplos.</p>
+  </div>
+</section>
+</body>
+</html>
